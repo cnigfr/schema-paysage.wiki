@@ -40,20 +40,7 @@ Donnons l’exemple des unités paysagères et des sous-unités paysagères :
 -	Concernant les mots-clefs toponymiques,  c’est logique d’avoir de la duplication ; les mots-clefs toponymiques de l’UP sont normalement une sélection des mots-clefs toponymiques (ou des noms) des sous-UP qui la composent.
 Des règles analogues sont à appliquer entre ensembles paysagers et unités paysagères. En résumé, pour les mots-clefs génériques, l'important est de faire ressortir les principales caractéristiques de chaque niveau de découpage paysager en évitant dans la mesure du possible la duplication des informations alors que cette duplication /sélection est logique concernant les mots-clefs toponymiques.
 
-## Attributs temporels sur les découpages paysagers
-Chaque niveau de découpage paysager comporte 2 attributs temporels : dateDefinition et dateActualisation.
-La date de définition correspond à la date où ce découpage paysager a été défini, c’est-à-dire délimité et/ou nommé, pour la première fois.  La date d’actualisation correspond à la date où ce découpage paysager a été mis à jour. 
-La question sous-jacente à ces définitions est de déterminer lors de la révision d’un atlas  quels découpages paysagers ont été simplement actualisés et dans découpages paysagers sont considérés comme complètement nouveaux. Il est proposé d’appliquer la règle suivante : un découpage paysager est considéré comme simplement actualisé s’il conserve au moins une de ses 2 caractéristiques principales : représenter le même territoire ou être nommé de la même façon.
 
-Donnons un exemple : un atlas réalisé le 31/12/2014 est actualisé le 30/06/2025. 
--	Cas 1 :   considérons l’UP A de l’atlas 2025 ; dans l’atlas 2014, il y a une UP homologue  qui a le même nom et/ou qui est située sur le même territoire. Les informations de diagnostic (mots-clefs, description, etc) ont été mises à jour
-o	date de définition : 2014-12-31
-o	date d’actualisation : 2025-06-30
-
--	Cas 2 : considérons l’UP B de l’atlas 2025 ; dans l’atlas 2014, il n’y a aucune UP homologue,  soit ayant le même nom, soit étant localisée sur le même territoire
-o	date de définition : 2025-06-30
-o	date d’actualisation : 
-NOTE : on peut considérer qu’une UP est localisée sur le même territoire même en cas d’un changement mineur de géométrie, par exemple pour assurer une bonne topologie des limites.
 
 
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -1142,31 +1129,6 @@ L’attribut « nature » est laissé volontairement vide sur [BC] et [EA] car d
 NOTE 1 : Dans cet exemple, une limite administrative est considérée comme une limite franche  du découpage paysager : cela ne signifie pas forcément que les caractéristiques du paysage changent de façon significative entre découpages paysagers frontaliers d’une telle limite mais simplement que cette limite SIG s’appuie sur un objet (relativement) bien défini.
 
 NOTE 2 : Il n’est pas nécessaire de saisir les limites de chaque niveau de découpage paysager ; il  suffit de saisir les limites sur le niveau le plus détaillé.
-
-
-## Gestion des identifiants 
-•	**Identifiant des atlas**
-L’identifiant de l’atlas est une chaîne de caractères identifiant de façon unique l’atlas du paysage au sein de l’ensemble des atlas disponibles sur le territoire français
-Pour assurer cette unicité, il est proposé d’utiliser le type de codage suivant : intitulé du document + localisation + année de publication :
--	AtlasPaysage_dept_38_2020
--	AtlasPaysage_reg_12_2018
--	ChartePaysage_PNR_Morvan_2024
-
-•	**Identifiant local des découpages paysagers**
-Il n’est pas demandé de formalisme particulier pour l’identifiant des découpages paysagers.  Ce choix permet de garder en grande partie les identifiants des découpages paysagers utilisés dans les atlas existant préalablement à la publication du standard. 
-Le plus souvent, ces identifiants sont de l’un de ces 3 types :
--	Attribution d’une suite d’entiers (1,2, 3, etc) : cette pratique est fréquente  sur les unités paysagères d’un atlas
--	Utilisation d’un système hiérarchique, utilisant des lettres et des chiffres. Par exemple, une lettre majuscule pour les ensembles paysagers et un entier pour distinguer les unités paysagères d’un même ensemble (ex :  C pour l’ensemble et C3 pour l’unité paysagère)
--	Attribution d’un sigle composé de 3 -4 lettres extraites du nom complet du dé-coupage paysager.
-Pour les atlas existant préalablement à la publication du standard, il est possible d’utiliser n’importe lequel des systèmes d’identification ci-dessus. Il faut néanmoins veiller à l’unicité de l’identifiant au sein de la classe de découpage paysager ; en particulier, il faut vérifier de ne pas utiliser 2 fois le même sigle pour des découpages paysagers différents.
-Pour les atlas réalisés après la publication du standard et comportant plusieurs niveaux de découpages paysagers, l’utilisation d’un système hiérarchique à base de lettres et de nombres semble la meilleure pratique.  Ce système pourrait  par exemple être basé sur les règles suivantes :
--	pour les ensembles paysagers, utiliser une suite de lettres majuscules : A, B, C, D, etc
--	pour les unités paysagères, utiliser des nombres
-o	seuls s’il n’y a pas d’ensemble paysager : 1, 2, 3, 4, 5, 6, 7, 9, 9, 10, etc.
-o	en complément de la lettre de l’ensemble paysager, sinon : A1, A2, A3, B1, B2, B3, B4, B5, etc.
--	pour les sous-unités, utiliser des lettres minuscules, en complément de l’identifiant du ou des découpages paysagers de niveau supérieur
-o	s’il n’y a pas d’ensembles paysagers : 1a, 1b, 1c,  2a, 2b, 2c, 2d, 2e, 2f, etc.
-o	s’il y a des ensembles paysager: A1a, A1b, A1c, A2a, A2b, A2c, A2d, A2e, A2f, etc.
 
 
 ## Choix des documents
